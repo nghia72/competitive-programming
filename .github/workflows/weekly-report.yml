@@ -1,0 +1,22 @@
+name: Bao cao tien do tuan
+on:
+  schedule:
+    - cron: '0 1 * * 0' # Tự chạy lúc 8h00 sáng Chủ nhật hàng tuần (giờ VN)
+  workflow_dispatch: # Cho phép bấm nút chạy thử ngay lập tức
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Thong ke va gui sang Google Sheets
+        run: |
+          COUNT=$(git rev-list --count --since="7 days ago" HEAD)
+          DETAILS=$(git log --since="7 days ago" --pretty=format:"- %s (%ad)" --date=short)
+          if [ -z "$DETAILS" ]; then DETAILS="Chua co bai moi trong tuan"; fi
+          
+          jq -n --arg c "$COUNT" --arg d "$DETAILS" '{count: $c, details: $d}' > payload.json
+          curl -L -X POST -H "Content-Type: application/json" -d @payload.json "https://script.google.com/macros/s/AKfycbwM5goSz_6YNV7Zuaw5R8BIAJYfRbE2FaWVzx9D7z8ujXejdz8GRjmOqdOXeZwhYYdZ/exec"
