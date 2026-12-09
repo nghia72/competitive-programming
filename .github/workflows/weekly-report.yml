@@ -1,7 +1,8 @@
 name: Bao cao tien do tuan
 on:
   schedule:
-    - cron: '30 21 * * 6' # Tự chạy lúc 8h00 sáng Chủ nhật hàng tuần (giờ VN)
+    - cron: '15 21 * * *' # Tự chạy lúc 8h00 sáng Chủ nhật hàng tuần (giờ VN)
+      timezone: 'Asia/Ho_Chi_Minh'
   workflow_dispatch: # Cho phép bấm nút chạy thử ngay lập tức
 
 jobs:
@@ -14,8 +15,10 @@ jobs:
 
       - name: Thong ke va gui sang Google Sheets
         run: |
-          COUNT=$(git rev-list --count --since="7 days ago" HEAD)
-          DETAILS=$(git log --since="7 days ago" --pretty=format:"- %s (%ad)" --date=short)
+    START_OF_DAY=$(TZ="Asia/Ho_Chi_Minh" date -d "$(TZ="Asia/Ho_Chi_Minh" date +%Y-%m-%d) 00:00:00" --iso-8601=seconds)
+    COUNT=$(git rev-list --count --since="$START_OF_DAY" HEAD)
+    DETAILS=$(git log --since="$START_OF_DAY" --pretty=format:"- %s (%ad)" --date=short)
+
           if [ -z "$DETAILS" ]; then DETAILS="Chua co bai moi trong tuan"; fi
           
           jq -n --arg c "$COUNT" --arg d "$DETAILS" '{count: $c, details: $d}' > payload.json
