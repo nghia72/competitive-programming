@@ -1,9 +1,9 @@
-name: Bao cao tien do tuan
+name: Bao cao tien do ngay
+
 on:
   schedule:
-    - cron: '15 21 * * *' # Tự chạy lúc 8h00 sáng Chủ nhật hàng tuần (giờ VN)
-      timezone: 'Asia/Ho_Chi_Minh'
-  workflow_dispatch: # Cho phép bấm nút chạy thử ngay lập tức
+    - cron: '15 14 * * *'
+  workflow_dispatch:
 
 jobs:
   report:
@@ -15,11 +15,10 @@ jobs:
 
       - name: Thong ke va gui sang Google Sheets
         run: |
-    START_OF_DAY=$(TZ="Asia/Ho_Chi_Minh" date -d "$(TZ="Asia/Ho_Chi_Minh" date +%Y-%m-%d) 00:00:00" --iso-8601=seconds)
-    COUNT=$(git rev-list --count --since="$START_OF_DAY" HEAD)
-    DETAILS=$(git log --since="$START_OF_DAY" --pretty=format:"- %s (%ad)" --date=short)
+          START_OF_DAY=$(TZ="Asia/Ho_Chi_Minh" date -d "$(TZ="Asia/Ho_Chi_Minh" date +%Y-%m-%d) 00:00:00" --iso-8601=seconds)
+          COUNT=$(git rev-list --count --since="$START_OF_DAY" HEAD)
+          DETAILS=$(git log --since="$START_OF_DAY" --pretty=format:"- %s (%ad)" --date=short)
+          if [ -z "$DETAILS" ]; then DETAILS="Chua co bai moi trong ngay"; fi
 
-          if [ -z "$DETAILS" ]; then DETAILS="Chua co bai moi trong tuan"; fi
-          
           jq -n --arg c "$COUNT" --arg d "$DETAILS" '{count: $c, details: $d}' > payload.json
           curl -L -X POST -H "Content-Type: application/json" -d @payload.json "https://script.google.com/macros/s/AKfycbwM5goSz_6YNV7Zuaw5R8BIAJYfRbE2FaWVzx9D7z8ujXejdz8GRjmOqdOXeZwhYYdZ/exec"
