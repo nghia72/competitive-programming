@@ -1,0 +1,4 @@
+5. The body of main is enclosed within what symbols?
+VN: Phần thân của hàm main được bao bọc bên trong cặp ký hiệu nào?
+
+Trả lời: {} (curly brackets)

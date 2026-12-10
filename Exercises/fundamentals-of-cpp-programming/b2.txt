@@ -1,0 +1,4 @@
+2. What statement allows the short name cout to be used instead of std::cout?
+VN: Câu lệnh nào cho phép sử dụng tên ngắn gọn là cout thay vì std::cout?
+
+Trả lời: using std::cout;

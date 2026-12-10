@@ -1,0 +1,5 @@
+1. What preprocessor directive is necessary to use statements with the std::cout printing stream
+object?
+VN: Chỉ thị tiền xử lý nào là cần thiết để sử dụng các câu lệnh với đối tượng luồng xuất std::cout?
+
+Trả lời: #include <iostream>

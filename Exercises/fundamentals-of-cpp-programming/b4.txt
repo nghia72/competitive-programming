@@ -1,0 +1,4 @@
+4. All C++ programs must have a function named what?
+VN: Tất cả các chương trình C++ đều phải có một hàm tên là gì?
+
+Trả lời: main

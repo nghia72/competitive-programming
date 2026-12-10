@@ -1,0 +1,4 @@
+6. What operator directs information to the std::cout output stream?
+VN: Toán tử nào dùng để hướng (đưa) thông tin vào luồng xuất std::cout?
+
+Trả lời: << (insertion operator))

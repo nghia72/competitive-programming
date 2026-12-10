@@ -1,0 +1,6 @@
+10. Can a single statement in C++ span multiple lines in the source code?
+VN: Một câu lệnh đơn lẻ trong C++ có thể kéo dài trên nhiều dòng trong mã nguồn không?
+
+Trả lời: Có vì ví dụ std::cout << "1" << "\n"
+                               << "2" << "\n"
+                               << "3";

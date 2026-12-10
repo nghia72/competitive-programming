@@ -1,0 +1,7 @@
+9. What other files must you distribute with your executable file so that your program will run on a
+Windows PC without Visual Studio installed?
+VN: Bạn phải phân phối kèm những tệp (file) nào khác cùng với tệp thực thi (.exe) 
+    của mình để chương trình có thể chạy được trên
+    một máy tính Windows không cài đặt sẵn Visual Studio?
+
+Trả lời: .dll
