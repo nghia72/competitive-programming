@@ -1,0 +1,1 @@
+ĐÃ HỌC XONG CHAPTER 2- NGHỈ HẾT NOEL HỌC LẠI.
